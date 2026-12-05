@@ -1,0 +1,54 @@
+#include <stdio.h>
+
+// Enum to track the type of data stored in the union
+enum Type {
+    INTEGER,
+    FLOATING_POINT
+};
+
+// Union definition
+union Data {
+    int integer;
+    float floating_point;
+};
+
+// Structure definition to track the type of data stored in the union
+struct Variable {
+    enum Type type;
+    union Data data;
+};
+
+int main(void) {
+    struct Variable variable1, variable2;
+
+    // Read integer value for variable1
+    if (scanf("%d", &variable1.data.integer) != 1) return 1;
+    variable1.type = INTEGER;
+
+    // Clear the input buffer up to the end of the line
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF) {
+        ;
+    }
+
+    // Read floating-point value for variable2
+    if (scanf("%f", &variable2.data.floating_point) != 1) return 1;
+    variable2.type = FLOATING_POINT;
+
+    // Print the first variable
+    if (variable1.type == INTEGER) {
+        printf("%d\n", variable1.data.integer);
+    } else {
+        printf("%.1f\n", variable1.data.floating_point);
+    }
+
+    // Print the second variable
+    if (variable2.type == INTEGER) {
+        printf("%d\n", variable2.data.integer);
+    } else {
+        printf("%.1f\n", variable2.data.floating_point);
+    }
+
+    return 0;
+}
+
