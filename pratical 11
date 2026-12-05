@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main(void) {
+    int n;
+
+    if (scanf("%d", &n) != 1 || n < 0) {
+        return 1;
+    }
+
+    int val;
+    int p = 0;
+    int ns = 0;
+
+    for (int i = 0; i < n; i++) {
+        if (scanf("%d", &val) != 1) {
+            return 1;
+        }
+
+        if (val > 0) {
+            p += val;
+        } else if (val < 0) {
+            ns += val;
+        }
+    }
+
+    printf("%d\n", p);
+    printf("%d\n", ns);
+
+    return 0;
+}
