@@ -1,0 +1,23 @@
+#include <stdio.h>
+
+int main(void) {
+    int n, sum = 0;
+
+    printf("Enter a number (1000 to 99999): ");
+    if (scanf("%d", &n) != 1) {
+        return 1;
+    }
+
+    if (n < 1000 || n > 99999) {
+        printf("Invalid input\n");
+    } else {
+        while (n > 0) {
+            sum += n % 10;
+            n /= 10;
+        }
+
+        printf("%d\n", sum);
+    }
+
+    return 0;
+}
